@@ -4,7 +4,7 @@ Tags: reviews, product reviews, review requests, ratings, woocommerce
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,7 +71,17 @@ This plugin connects to Reytd (https://reytd.com), a product review service, to 
 Reytd's terms: https://reytd.com/terms
 Reytd's privacy policy: https://reytd.com/privacy
 
+== Screenshots ==
+
+1. Reytd's stars under the product's title and its reviews after the summary, in the Storefront theme.
+2. A carousel of the whole store's reviews, placed with the [reytd_carousel] shortcode (Reytd's Growth and Pro plans).
+3. WooCommerce › Settings › Reytd: the connected store, and the first sync of products and orders.
+4. Where the stars and reviews go in classic themes.
+
 == Changelog ==
+
+= 1.0.0 =
+* The first stable release, the same as 0.1.0 with screenshots.
 
 = 0.1.0 =
 * Connecting by token, syncing products, orders and shipments, the widgets, and the privacy policy text.
