@@ -1,0 +1,90 @@
+/*
+ * The Reytd blocks' previews in the editor (blocks/editor.js): the widget's shape in Reytd's
+ * colours, and a line saying it's filled in on the live page. Inherits the theme's font.
+ */
+
+.reytd-preview {
+	--reytd-preview-ink: #8c8f94;
+	--reytd-preview-line: rgba(140, 143, 148, 0.22);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.reytd-preview__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.reytd-preview__stars {
+	display: inline-flex;
+	gap: 2px;
+}
+
+/* The logo's sky-to-violet gradient, star by star. */
+.reytd-preview__stars svg {
+	fill: #6f9dff;
+}
+
+.reytd-preview__stars svg:nth-child(1) {
+	fill: #3aa8ff;
+}
+
+.reytd-preview__stars svg:nth-child(2) {
+	fill: #55a3ff;
+}
+
+.reytd-preview__stars svg:nth-child(4) {
+	fill: #8e9dff;
+}
+
+.reytd-preview__stars svg:nth-child(5) {
+	fill: #ae9eff;
+}
+
+.reytd-preview__label {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: linear-gradient(120deg, #eef6ff, #f3f0ff);
+	color: #3c434a;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.reytd-preview__lines {
+	display: grid;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.reytd-preview__lines span {
+	display: block;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--reytd-preview-line);
+}
+
+.reytd-preview__review {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--reytd-preview-line);
+}
+
+.reytd-preview__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.reytd-preview__cards .reytd-preview__review {
+	padding: 14px;
+	border: 1px solid var(--reytd-preview-line);
+	border-radius: 8px;
+}
+
+.reytd-preview__note {
+	margin: 8px 0 0;
+	color: var(--reytd-preview-ink);
+	font-size: 12px;
+}

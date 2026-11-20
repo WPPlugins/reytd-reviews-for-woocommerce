@@ -1,0 +1,309 @@
+/*
+ * WooCommerce › Settings › Reytd: the header with the logo and the connection's state, and the
+ * connection and sync as cards. Only loaded on that tab.
+ */
+
+.reytd-admin {
+	--reytd-border: #dcdcde;
+	--reytd-muted: #646970;
+	--reytd-radius: 8px;
+	max-width: 1040px;
+	margin-top: 16px;
+}
+
+/* The header. */
+
+.reytd-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 24px 28px;
+	border: 1px solid #d9e2ff;
+	border-radius: var(--reytd-radius);
+	background: linear-gradient(120deg, #eef6ff 0%, #f1f0ff 60%, #f7f2ff 100%);
+}
+
+.reytd-header__brand {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.reytd-header__logo {
+	display: block;
+	width: 132px;
+	height: auto;
+}
+
+.reytd-header__tagline {
+	margin: 0;
+	color: #3c434a;
+	font-size: 14px;
+}
+
+/* The connection's state, in the header. */
+
+.reytd-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 0 0 1px var(--reytd-border);
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.reytd-badge::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #a7aaad;
+}
+
+.reytd-badge--live::before {
+	background: #00a32a;
+	box-shadow: 0 0 0 3px rgba(0, 163, 42, 0.18);
+}
+
+.reytd-badge--test::before {
+	background: #dba617;
+	box-shadow: 0 0 0 3px rgba(219, 166, 23, 0.2);
+}
+
+.reytd-badge--broken::before {
+	background: #d63638;
+	box-shadow: 0 0 0 3px rgba(214, 54, 56, 0.18);
+}
+
+/* Cards. */
+
+.reytd-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+	align-items: start;
+}
+
+.reytd-card {
+	padding: 20px 24px;
+	border: 1px solid var(--reytd-border);
+	border-radius: var(--reytd-radius);
+	background: #fff;
+}
+
+.reytd-card--wide {
+	grid-column: 1 / -1;
+}
+
+.reytd-admin .reytd-card h2 {
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--reytd-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.reytd-card__lead {
+	margin: 0 0 16px;
+	color: var(--reytd-muted);
+}
+
+.reytd-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.reytd-card__footer .button-link-delete {
+	margin-left: auto;
+}
+
+.reytd-store-name {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+/* Label and value lines. */
+
+.reytd-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 8px 16px;
+	margin: 16px 0 0;
+}
+
+.reytd-facts dt {
+	color: var(--reytd-muted);
+}
+
+.reytd-facts dd {
+	margin: 0;
+}
+
+/* The products' and orders' first sync. */
+
+.reytd-sync-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.reytd-sync-row:first-of-type {
+	padding-top: 4px;
+}
+
+.reytd-sync-row__icon {
+	flex: none;
+	color: #a7aaad;
+}
+
+.reytd-sync-row--done .reytd-sync-row__icon {
+	color: #00a32a;
+}
+
+.reytd-sync-row--running .reytd-sync-row__icon {
+	color: #6f9dff;
+	animation: reytd-spin 1.2s linear infinite;
+}
+
+.reytd-sync-row--failed .reytd-sync-row__icon {
+	color: #d63638;
+}
+
+.reytd-sync-row__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.reytd-sync-row__text strong {
+	display: block;
+}
+
+.reytd-sync-row__text span {
+	color: var(--reytd-muted);
+}
+
+.reytd-sync-row .button {
+	flex: none;
+}
+
+.reytd-admin .reytd-note {
+	margin: 12px 0 0;
+	color: var(--reytd-muted);
+}
+
+/* What couldn't be sent. */
+
+.reytd-problems {
+	margin: 0;
+}
+
+.reytd-problems li {
+	margin: 0;
+	padding: 10px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.reytd-problems li:last-child {
+	border-bottom: 0;
+}
+
+.reytd-problems time {
+	color: var(--reytd-muted);
+}
+
+/* Connecting. */
+
+.reytd-steps {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+	counter-reset: reytd-step;
+}
+
+.reytd-steps li {
+	display: flex;
+	gap: 12px;
+	align-items: baseline;
+	margin: 0;
+	counter-increment: reytd-step;
+}
+
+.reytd-steps li::before {
+	content: counter(reytd-step);
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #3aa8ff, #ae9eff);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 24px;
+	text-align: center;
+}
+
+.reytd-token-field {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.reytd-token-field label {
+	display: block;
+	width: 100%;
+	font-weight: 600;
+}
+
+.reytd-token-field input {
+	flex: 1;
+	max-width: 420px;
+}
+
+@keyframes reytd-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reytd-sync-row--running .reytd-sync-row__icon {
+		animation: none;
+	}
+}
+
+/* A section of WooCommerce's own settings fields, in a card. */
+
+.reytd-card--settings > p:first-of-type {
+	margin-top: 0;
+	color: var(--reytd-muted);
+}
+
+.reytd-card--settings .form-table {
+	margin: 0;
+}
+
+.reytd-card--settings .form-table th {
+	padding-left: 0;
+}

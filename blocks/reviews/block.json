@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "reytd/reviews",
+	"title": "Reytd reviews",
+	"category": "woocommerce",
+	"icon": "testimonial",
+	"description": "The product's reviews from Reytd.",
+	"keywords": [ "reviews", "rating", "reytd" ],
+	"textdomain": "reytd-reviews-for-woocommerce",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"productId": { "type": "integer" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"blockHooks": { "woocommerce/product-details": "after" },
+	"editorScript": "reytd-blocks-editor",
+	"editorStyle": "reytd-blocks-editor"
+}

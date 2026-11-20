@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "reytd/stars",
+	"title": "Reytd stars",
+	"category": "woocommerce",
+	"icon": "star-filled",
+	"description": "The product's star rating from Reytd.",
+	"keywords": [ "reviews", "rating", "reytd" ],
+	"textdomain": "reytd-reviews-for-woocommerce",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"productId": { "type": "integer" }
+	},
+	"supports": { "html": false, "align": false },
+	"blockHooks": { "woocommerce/product-rating": "after" },
+	"editorScript": "reytd-blocks-editor",
+	"editorStyle": "reytd-blocks-editor"
+}

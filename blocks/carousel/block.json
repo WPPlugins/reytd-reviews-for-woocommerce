@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "reytd/carousel",
+	"title": "Reytd carousel",
+	"category": "woocommerce",
+	"icon": "slides",
+	"description": "A row of review cards from Reytd: the whole store's, or one product's.",
+	"keywords": [ "reviews", "carousel", "reytd" ],
+	"textdomain": "reytd-reviews-for-woocommerce",
+	"attributes": {
+		"productId": { "type": "integer" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "reytd-blocks-editor",
+	"editorStyle": "reytd-blocks-editor"
+}
