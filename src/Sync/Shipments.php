@@ -21,14 +21,15 @@ defined( 'ABSPATH' ) || exit;
  * 2. the Shipment Tracking extension's or AST's entries (`_wc_shipment_tracking_items`): the
  *    first one shipped counts as shipping every item, since entries don't say which items they
  *    hold, and Reytd refuses a second fulfillment of the same items;
- * 3. otherwise, the order being completed: one fulfillment of every item still ordered.
+ * 3. otherwise, the order being completed: one fulfillment of every item ordered. Refunded
+ *    items are in it too: their returns (Returns) keep them from being asked about.
  */
 final class Shipments {
 
 	public const TRACKING_META = '_wc_shipment_tracking_items';
 
 	/**
-	 * @param array<int, int> $quantities What's still ordered, by order item id (Orders::quantities()).
+	 * @param array<int, int> $quantities What was ordered, by order item id (Orders::quantities()).
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function for_order( WC_Order $order, array $quantities ): array {

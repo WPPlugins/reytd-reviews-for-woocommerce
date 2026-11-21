@@ -8,6 +8,7 @@
  */
 
 use Reytd\WooCommerce\Admin\ConnectionActions;
+use Reytd\WooCommerce\Admin\RefundNote;
 use Reytd\WooCommerce\Connection;
 use Reytd\WooCommerce\Jobs;
 use Reytd\WooCommerce\Sync\Backfill;
@@ -87,6 +88,10 @@ $reytd_rows = array(
 	<?php endforeach; ?>
 
 	<p class="reytd-note"><?php esc_html_e( 'The first sync sends the last 30 days’ orders: Reytd doesn’t take older ones.', 'reytd-reviews-for-woocommerce' ); ?></p>
+	<p class="reytd-note">
+		<?php esc_html_e( 'Refunded products aren’t asked about, sent back or kept. A refund of an amount only, or of shipping or a fee, changes nothing.', 'reytd-reviews-for-woocommerce' ); ?>
+		<a href="<?php echo esc_url( RefundNote::GUIDE_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'How refunds count', 'reytd-reviews-for-woocommerce' ); ?></a>
+	</p>
 
 	<dl class="reytd-facts">
 		<dt><?php esc_html_e( 'Last sent', 'reytd-reviews-for-woocommerce' ); ?></dt>

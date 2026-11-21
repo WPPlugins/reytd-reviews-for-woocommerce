@@ -8,14 +8,14 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-foreach ( array( 'reytd_connection', 'reytd_sync_log', 'reytd_backfill', 'reytd_backfill_order_ids', 'reytd_replace_reviews', 'reytd_stars_under_title', 'reytd_reviews_placement' ) as $reytd_option ) {
+foreach ( array( 'reytd_connection', 'reytd_sync_log', 'reytd_backfill', 'reytd_backfill_order_ids', 'reytd_replace_reviews', 'reytd_stars_under_title', 'reytd_reviews_placement', 'reytd_version', 'reytd_resend_pending' ) as $reytd_option ) {
 	delete_option( $reytd_option );
 }
 
 delete_post_meta_by_key( '_reytd_synced_hash' );
 
 if ( function_exists( 'wc_get_orders' ) ) {
-	$reytd_keys = array( '_reytd_synced_hash', '_reytd_fulfillments', '_reytd_cancelled_at', '_reytd_too_old', '_reytd_locale' );
+	$reytd_keys = array( '_reytd_synced_hash', '_reytd_fulfillments', '_reytd_cancelled_at', '_reytd_too_old', '_reytd_locale', '_reytd_returns', '_reytd_return_refused', '_reytd_custom_returns' );
 
 	foreach ( $reytd_keys as $reytd_key ) {
 		do {

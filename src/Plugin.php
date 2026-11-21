@@ -9,11 +9,13 @@ namespace Reytd\WooCommerce;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Reytd\WooCommerce\Admin\ConnectionActions;
+use Reytd\WooCommerce\Admin\RefundNote;
 use Reytd\WooCommerce\Admin\SettingsPage;
 use Reytd\WooCommerce\Admin\SyncCard;
 use Reytd\WooCommerce\Sync\Backfill;
 use Reytd\WooCommerce\Sync\Orders;
 use Reytd\WooCommerce\Sync\Products;
+use Reytd\WooCommerce\Sync\Upgrade;
 use Reytd\WooCommerce\Widgets\Blocks;
 use Reytd\WooCommerce\Widgets\Widgets;
 
@@ -33,6 +35,7 @@ final class Plugin {
 		Products::register();
 		Orders::register();
 		Backfill::register();
+		Upgrade::register();
 		Widgets::register();
 		Blocks::register();
 		Privacy::register();
@@ -43,6 +46,7 @@ final class Plugin {
 			add_action( 'admin_enqueue_scripts', array( SettingsPage::class, 'enqueue_assets' ) );
 			SyncCard::register();
 			ConnectionActions::register();
+			RefundNote::register();
 		}
 	}
 
