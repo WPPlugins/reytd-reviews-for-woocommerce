@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name:          Reytd Reviews for WooCommerce
+ * Plugin URI:           https://reytd.com/docs/integrations/woocommerce
  * Description:          Collects product reviews after each order and shows them on your product pages, with Reytd.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    7.0
  * Requires PHP:         8.1
  * Requires Plugins:     woocommerce
@@ -19,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REYTD_WC_VERSION', '1.0.0' );
+define( 'REYTD_WC_VERSION', '1.0.1' );
 define( 'REYTD_WC_FILE', __FILE__ );
 
 spl_autoload_register(
