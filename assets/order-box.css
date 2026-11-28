@@ -1,0 +1,60 @@
+/* The Reytd box on the order screen (src/Admin/OrderBox.php). */
+
+.reytd-order-box p {
+	margin: 0 0 8px;
+}
+
+.reytd-order-box__muted {
+	color: #646970;
+}
+
+.reytd-order-box__heading {
+	margin: 12px 0 4px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.reytd-order-box__heading:first-child {
+	margin-top: 0;
+}
+
+.reytd-order-box__list {
+	margin: 0 0 8px;
+}
+
+.reytd-order-box__list li {
+	margin: 0 0 4px;
+}
+
+.reytd-order-box__time {
+	display: block;
+}
+
+.reytd-order-box__products li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 8px;
+}
+
+.reytd-order-box__product {
+	flex: 1 1 100%;
+}
+
+.reytd-order-box__stars {
+	color: #dba617;
+	letter-spacing: 1px;
+}
+
+.reytd-order-box__warning {
+	padding: 6px 8px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+.reytd-order-box__footer {
+	margin: 12px 0 0;
+}

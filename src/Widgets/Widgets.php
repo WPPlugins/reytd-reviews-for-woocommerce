@@ -54,7 +54,12 @@ final class Widgets {
 	}
 
 	/**
-	 * Registered early, since a block theme renders its blocks before the page's head.
+	 * Registered early, since a block theme renders its blocks before the page's head. With it, a
+	 * stylesheet rule giving the stars the height the script gives them (1.5em, rating or not),
+	 * so what's below them doesn't jump down when the script arrives. A rule, not a style on the
+	 * element, so a theme can still change it. A theme that keeps the space itself turns it off
+	 * with the reytd_widget_reserve_star_line filter. Reytd's install snippet has the same rule
+	 * (RESERVE_STARS in Reytd's resources/js/pages/stores/widgets/Index.vue): change both together.
 	 */
 	public static function register_script(): void {
 		/**
@@ -70,11 +75,27 @@ final class Widgets {
 
 		// No version in the URL: Reytd caches the script itself and updates it in place.
 		wp_register_script( self::SCRIPT, $url, array(), null, array( 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		/**
+		 * Whether to keep a line for the stars before Reytd's script draws them. A theme that
+		 * keeps the space itself returns false.
+		 *
+		 * @param bool $reserve
+		 */
+		if ( ! wp_style_is( self::SCRIPT, 'registered' ) && apply_filters( 'reytd_widget_reserve_star_line', true ) ) {
+			wp_register_style( self::SCRIPT, false, array(), REYTD_WC_VERSION );
+			wp_add_inline_style( self::SCRIPT, '.' . self::STARS . '{min-height:1.5em}' );
+		}
+	}
+
+	/** The script, and the stars' reserved height with it. */
+	private static function enqueue(): void {
+		wp_enqueue_script( self::SCRIPT );
+		wp_enqueue_style( self::SCRIPT );
 	}
 
 	public static function enqueue_on_product_pages(): void {
 		if ( is_product() ) {
-			wp_enqueue_script( self::SCRIPT );
+			self::enqueue();
 		}
 	}
 
@@ -226,7 +247,7 @@ final class Widgets {
 			return '';
 		}
 
-		wp_enqueue_script( self::SCRIPT );
+		self::enqueue();
 
 		return sprintf(
 			'<div class="%1$s"%2$s></div>',

@@ -4,7 +4,7 @@ Tags: reviews, product reviews, review requests, ratings, woocommerce
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,13 +19,14 @@ This plugin connects your WooCommerce shop to your Reytd store:
 * Sends your products, and your orders as they're paid, refunded, cancelled and shipped, in the background.
 * Shows Reytd's stars and reviews on your product pages, in classic and block themes, in place of WooCommerce's own reviews.
 * Blocks and shortcodes ([reytd_stars], [reytd_reviews], [reytd_carousel]) to place the widgets anywhere.
+* A Reytd box on each order's screen with what Reytd did with it: on Reytd's Pro plan, the review request's progress, how its emails went and each product's rating.
 
 You need a Reytd account, which is free to start: sign up at [reytd.com/register](https://reytd.com/register). Nothing is sent to Reytd until you connect the plugin to your account.
 
 == Installation ==
 
 1. Install and activate the plugin. It needs WooCommerce.
-2. In [Reytd](https://reytd.com), create an account if you don't have one, then go to Developer › API tokens and create a Live token that can send products and orders.
+2. In [Reytd](https://reytd.com), create an account if you don't have one, then go to Developer › API tokens and create a Live token that can send products and orders, and read orders.
 3. In WordPress, go to WooCommerce › Settings › Reytd, paste the token and click Connect. Your products and the last 30 days' paid orders are sent to Reytd in the background.
 4. In Reytd, under Review requests, add a reply-to address and turn review requests on. Only orders that ship after that get one.
 
@@ -71,7 +72,7 @@ Yes, on Reytd's Growth and Pro plans. On the Free plan, the reviews widget and t
 
 This plugin connects to [Reytd](https://reytd.com) (reytd.com), a product review service, to collect and show your shop's reviews. Nothing is sent until you connect the plugin to your Reytd account, and disconnecting stops it.
 
-* **Reytd's API (reytd.com/api)**: when you connect, the plugin checks your token and reads your store's name and settings. From then on, whenever a product or a paid order changes, it sends Reytd the product's id, name, SKU, address and image, and the order's id, number and date (and when it was cancelled, if it was), the customer's email address, name and language, and the products ordered. When the order ships, it sends which products shipped and when, with the shipment's carrier, tracking number and tracking link when the order has them. When products are refunded, it sends which ones and when, as returns. Prices, addresses, phone numbers and payment details are never sent. Reytd uses this to email the customer a review request after their order ships, and shows the order, its shipments and its returns to you in your Reytd account. Each request also says which versions of the plugin, WordPress and WooCommerce sent it.
+* **Reytd's API (reytd.com/api)**: when you connect, the plugin checks your token and reads your store's name and settings. From then on, whenever a product or a paid order changes, it sends Reytd the product's id, name, SKU, address and image, and the order's id, number and date (and when it was cancelled, if it was), the customer's email address, name and language, and the products ordered. When the order ships, it sends which products shipped and when, with the shipment's carrier, tracking number and tracking link when the order has them. When products are refunded, it sends which ones and when, as returns. When you open an order in WordPress, the plugin asks Reytd for that order by its id, to show its review status in the order's Reytd box. Prices, addresses, phone numbers and payment details are never sent. Reytd uses this to email the customer a review request after their order ships, and shows the order, its shipments and its returns to you in your Reytd account. Each request also says which versions of the plugin, WordPress and WooCommerce sent it.
 * **Reytd's widgets (widgets.reytd.com, or sandbox-widgets.reytd.com when connected with a sandbox token)**: pages that show Reytd's stars, reviews or carousel load Reytd's widget script and the product's reviews from there, which receives the visitor's IP address and browser details, as any website does. The widget sets no cookies. It reports anonymous counts of how often widgets are shown and clicked (which widget and which product, for a sample of visits, with nothing that identifies the visitor), for your widget statistics in Reytd. On Reytd's Free plan, the widgets include a "Powered by Reytd" link to reytd.com.
 
 Reytd's terms: [reytd.com/terms](https://reytd.com/terms)
@@ -85,6 +86,11 @@ Reytd's privacy policy: [reytd.com/privacy](https://reytd.com/privacy)
 4. Where the stars and reviews go in classic themes.
 
 == Changelog ==
+
+= 1.2.0 =
+* A Reytd box on the order screen says what Reytd did with the order. On Reytd's Pro plan it shows the review request's progress, how its emails went, each product's rating and whether the address is blocked, with a link to the order in Reytd.
+* The box needs a token that can read orders too: the settings page says when yours can't.
+* Fix: the star rating keeps its line from the start, so a product page no longer jumps when the stars appear. A theme that keeps the space itself can turn this off with the `reytd_widget_reserve_star_line` filter.
 
 = 1.1.0 =
 * Refunded products are sent to Reytd as returns, so their customers aren't asked about them, and orders keep the quantities ordered. Orders already in Reytd with a refund are sent again once.

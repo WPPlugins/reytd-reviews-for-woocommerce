@@ -25,6 +25,12 @@ final class Connection {
 	public const ABILITIES = array( 'products:write', 'orders:write' );
 
 	/**
+	 * What the order screen's Reytd box needs too (Admin\OrderBox). Not needed to connect: a token
+	 * without it still sends, and the settings page says what it's missing.
+	 */
+	public const READ_ORDERS = 'orders:read';
+
+	/**
 	 * The token in use, if any.
 	 */
 	public static function token(): ?string {
@@ -58,6 +64,13 @@ final class Connection {
 		$store = self::stored()['store'] ?? null;
 
 		return is_array( $store ) ? $store : null;
+	}
+
+	/**
+	 * Whether the token can read orders, as Reytd said when it connected.
+	 */
+	public static function can_read_orders(): bool {
+		return in_array( self::READ_ORDERS, (array) ( self::store()['abilities'] ?? array() ), true );
 	}
 
 	/**

@@ -535,6 +535,13 @@ final class Orders {
 	}
 
 	/**
+	 * Reytd lost the order, so it's being sent again.
+	 */
+	public static function is_lost( WC_Order $order ): bool {
+		return self::LOST === self::own_meta( $order, self::HASH_META );
+	}
+
+	/**
 	 * What Reytd gets for an order, or null when there's nothing it could ask about.
 	 *
 	 * @return array<string, mixed>|null

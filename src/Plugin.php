@@ -9,6 +9,7 @@ namespace Reytd\WooCommerce;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Reytd\WooCommerce\Admin\ConnectionActions;
+use Reytd\WooCommerce\Admin\OrderBox;
 use Reytd\WooCommerce\Admin\RefundNote;
 use Reytd\WooCommerce\Admin\SettingsPage;
 use Reytd\WooCommerce\Admin\SyncCard;
@@ -47,6 +48,7 @@ final class Plugin {
 			SyncCard::register();
 			ConnectionActions::register();
 			RefundNote::register();
+			OrderBox::register();
 		}
 	}
 
